@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://adi18-ui.github.io/sitemap.xml

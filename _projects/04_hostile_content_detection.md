@@ -2,7 +2,7 @@
 layout: page
 title: Hostile Content Detection
 description: Hindi hostile-content classification using hybrid neural language models.
-img: null
+img: assets/img/hostile_content_detection.png
 importance: 4
 category: Research
 related_publications: false

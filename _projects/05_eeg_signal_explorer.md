@@ -2,7 +2,7 @@
 layout: page
 title: EEG Signal Explorer
 description: Interactive EEG visualization and analysis with Streamlit and MNE-Python.
-img: null
+img: assets/img/eeg_signal_explorer.png
 importance: 5
 category: Engineering
 related_publications: false

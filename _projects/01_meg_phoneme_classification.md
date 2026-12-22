@@ -2,7 +2,7 @@
 layout: page
 title: MEG-based Phoneme Classification
 description: Decoding 39 phoneme classes from non-invasive neural recordings.
-img: null
+img: assets/img/phoneme_classification.png
 importance: 1
 category: Research
 related_publications: false

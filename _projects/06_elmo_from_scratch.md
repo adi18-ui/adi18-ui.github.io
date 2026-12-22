@@ -3,7 +3,7 @@ layout: page
 title: ELMo from Scratch
 description: A PyTorch implementation of contextual word embeddings from character-level
   language models.
-img: null
+img: assets/img/elmo_architecture.png
 importance: 6
 category: Engineering
 related_publications: false

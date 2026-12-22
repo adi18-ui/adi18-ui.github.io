@@ -2,7 +2,7 @@
 layout: page
 title: EEG-based Double-Blink Detection
 description: Real-time ocular-signal detection for blink-confirmed object selection.
-img: null
+img: assets/img/eeg_double_blink_detection.png
 importance: 3
 category: Research
 related_publications: false

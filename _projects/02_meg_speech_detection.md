@@ -2,7 +2,7 @@
 layout: page
 title: MEG-based Speech Detection
 description: Binary speech-versus-silence classification using MEG and deep learning.
-img: null
+img: assets/img/speech_detection.png
 importance: 2
 category: Research
 related_publications: false

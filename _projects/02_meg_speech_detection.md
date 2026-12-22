@@ -61,6 +61,24 @@ related_publications: false
 .speech-project .sp-encoder-title { color:var(--sp-accent); font-size:.74rem; font-weight:600; margin:0 0 .55rem; text-align:center; }
 @media(max-width:760px) { .speech-project .sp-arch { grid-template-columns:minmax(0,1fr); } .speech-project .sp-diagram { height:auto; } }
 @media(max-width:370px) { .speech-project .sp-flow-row { gap:.15rem; } .speech-project .sp-node { padding:.45rem .3rem; } .speech-project .sp-node strong { font-size:.77rem; } }
+
+.speech-project .sp-training-charts { margin:1.2rem 0 0; --sp-training:var(--sp-accent); --sp-validation:#d18b40; }
+.speech-project .sp-chart-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.speech-project .sp-chart-card { border:1px solid var(--sp-border); border-radius:10px; padding:.85rem .9rem .65rem; background:var(--global-card-bg-color); min-width:0; }
+.speech-project .sp-chart-card h3 { margin:0 0 .9rem; color:var(--global-text-color); font-size:1rem; font-weight:600; }
+.speech-project .sp-chart-legend { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:1rem; font-size:.8rem; margin:0 0 .65rem; }
+.speech-project .sp-chart-legend span { display:inline-flex; align-items:center; gap:.35rem; }
+.speech-project .sp-chart-legend i { width:1.3rem; height:3px; display:inline-block; border-radius:2px; }
+.speech-project .sp-chart-train { background:var(--sp-training); }
+.speech-project .sp-chart-val { background:var(--sp-validation); }
+.speech-project .sp-chart-axis { padding:.35rem .3rem 0 2.85rem; }
+.speech-project .sp-chart-plot { height:clamp(190px,22vw,255px); position:relative; border-left:1px solid var(--sp-border); border-bottom:1px solid var(--sp-border); }
+.speech-project .sp-chart-gridline { position:absolute; left:0; right:0; border-top:1px solid var(--sp-border); }
+.speech-project .sp-chart-gridline span { position:absolute; right:calc(100% + .48rem); transform:translateY(-50%); white-space:nowrap; font-size:.72rem; line-height:1; opacity:.83; font-variant-numeric:tabular-nums; }
+.speech-project .sp-chart-stroke { position:absolute; inset:0; pointer-events:none; }
+.speech-project .sp-chart-tick { position:absolute; top:calc(100% + .4rem); transform:translateX(-50%); font-size:.7rem; line-height:1; opacity:.83; font-variant-numeric:tabular-nums; }
+.speech-project .sp-chart-xlabel { text-align:center; margin-top:1.55rem; font-size:.76rem; opacity:.85; }
+@media(max-width:760px) { .speech-project .sp-chart-row { grid-template-columns:minmax(0,1fr); } .speech-project .sp-chart-plot { height:225px; } }
 </style>
 
 <div class="speech-project">
@@ -179,22 +197,6 @@ Your browser does not support embedded video.
 </div>
 </figure>
 </div>
-<h3>Tensor dimensions</h3>
-<div class="sp-table">
-<table>
-<thead><tr><th>Stage</th><th>Output shape</th></tr></thead>
-<tbody>
-<tr><td>Input MEG batch</td><td>(32, 23, 200)</td></tr>
-<tr><td>Three Conv1D layers</td><td>(32, 128, 50)</td></tr>
-<tr><td>Transpose to temporal tokens</td><td>(32, 50, 128)</td></tr>
-<tr><td>Two Transformer encoders</td><td>(32, 50, 128)</td></tr>
-<tr><td>Transpose back</td><td>(32, 128, 50)</td></tr>
-<tr><td>Adaptive average pooling</td><td>(32, 128, 10)</td></tr>
-<tr><td>Flatten</td><td>(32, 1280)</td></tr>
-<tr><td>Linear output</td><td>(32, 1)</td></tr>
-</tbody>
-</table>
-</div>
 </section>
 
 <section class="sp-section">
@@ -214,9 +216,59 @@ Your browser does not support embedded video.
 </tbody>
 </table>
 </div>
-<figure>
-<img class="sp-figure" src="{{ '/assets/img/meg_speech_training_curves.png' | relative_url }}" alt="Training and validation loss and accuracy curves over 15 epochs" loading="lazy">
-<figcaption>Training and validation loss (left) and accuracy (right), from the original report.</figcaption>
+<figure class="sp-training-charts">
+<div class="sp-chart-legend"><span><i class="sp-chart-train"></i>Training</span><span><i class="sp-chart-val"></i>Validation</span></div>
+<div class="sp-chart-row">
+<div class="sp-chart-card"><h3>Loss</h3>
+<div class="sp-chart-axis" role="img" aria-label="Loss across 15 training epochs. Training and validation curves traced from the original report.">
+<div class="sp-chart-plot">
+<div class="sp-chart-gridline" style="top:0.000%"><span>0.028</span></div>
+<div class="sp-chart-gridline" style="top:20.000%"><span>0.027</span></div>
+<div class="sp-chart-gridline" style="top:40.000%"><span>0.026</span></div>
+<div class="sp-chart-gridline" style="top:60.000%"><span>0.025</span></div>
+<div class="sp-chart-gridline" style="top:80.000%"><span>0.024</span></div>
+<div class="sp-chart-gridline" style="top:100.000%"><span>0.023</span></div>
+<div class="sp-chart-stroke sp-chart-train" style="clip-path:polygon(4.000% 4.128%,10.571% 36.038%,17.143% 50.234%,23.714% 59.907%,30.286% 65.812%,36.857% 71.716%,43.429% 74.983%,50.000% 78.374%,56.571% 80.636%,63.143% 84.405%,69.714% 86.917%,76.286% 88.927%,82.857% 91.063%,89.429% 93.324%,96.000% 95.334%,96.000% 96.374%,89.429% 94.364%,82.857% 92.103%,76.286% 89.967%,69.714% 87.957%,63.143% 85.445%,56.571% 81.676%,50.000% 79.414%,43.429% 76.023%,36.857% 72.756%,30.286% 66.852%,23.714% 60.947%,17.143% 51.274%,10.571% 37.078%,4.000% 5.168%)"></div>
+<div class="sp-chart-stroke sp-chart-val" style="clip-path:polygon(4.000% 34.907%,10.571% 41.817%,17.143% 52.998%,23.714% 54.128%,30.286% 63.425%,36.857% 67.947%,43.429% 71.716%,50.000% 71.842%,56.571% 77.998%,63.143% 81.138%,69.714% 84.907%,76.286% 80.887%,82.857% 86.666%,89.429% 77.872%,96.000% 74.731%,96.000% 75.771%,89.429% 78.912%,82.857% 87.706%,76.286% 81.927%,69.714% 85.947%,63.143% 82.178%,56.571% 79.038%,50.000% 72.882%,43.429% 72.756%,36.857% 68.987%,30.286% 64.465%,23.714% 55.168%,17.143% 54.038%,10.571% 42.857%,4.000% 35.947%)"></div>
+<span class="sp-chart-tick" style="left:4.000%">1</span>
+<span class="sp-chart-tick" style="left:17.143%">3</span>
+<span class="sp-chart-tick" style="left:30.286%">5</span>
+<span class="sp-chart-tick" style="left:43.429%">7</span>
+<span class="sp-chart-tick" style="left:56.571%">9</span>
+<span class="sp-chart-tick" style="left:69.714%">11</span>
+<span class="sp-chart-tick" style="left:82.857%">13</span>
+<span class="sp-chart-tick" style="left:96.000%">15</span>
+</div>
+<div class="sp-chart-xlabel">Epoch</div>
+</div>
+</div>
+<div class="sp-chart-card"><h3>Accuracy</h3>
+<div class="sp-chart-axis" role="img" aria-label="Accuracy across 15 training epochs. Training and validation curves traced from the original report.">
+<div class="sp-chart-plot">
+<div class="sp-chart-gridline" style="top:6.667%"><span>0.84</span></div>
+<div class="sp-chart-gridline" style="top:20.000%"><span>0.82</span></div>
+<div class="sp-chart-gridline" style="top:33.333%"><span>0.80</span></div>
+<div class="sp-chart-gridline" style="top:46.667%"><span>0.78</span></div>
+<div class="sp-chart-gridline" style="top:60.000%"><span>0.76</span></div>
+<div class="sp-chart-gridline" style="top:73.333%"><span>0.74</span></div>
+<div class="sp-chart-gridline" style="top:86.667%"><span>0.72</span></div>
+<div class="sp-chart-gridline" style="top:100.000%"><span>0.70</span></div>
+<div class="sp-chart-stroke sp-chart-train" style="clip-path:polygon(4.000% 93.685%,10.571% 78.001%,17.143% 70.828%,23.714% 66.207%,30.286% 64.262%,36.857% 60.979%,43.429% 59.764%,50.000% 58.791%,56.571% 57.575%,63.143% 55.873%,69.714% 55.144%,76.286% 53.928%,82.857% 52.469%,89.429% 52.712%,96.000% 50.767%,96.000% 51.807%,89.429% 53.752%,82.857% 53.509%,76.286% 54.968%,69.714% 56.184%,63.143% 56.913%,56.571% 58.615%,50.000% 59.831%,43.429% 60.804%,36.857% 62.019%,30.286% 65.302%,23.714% 67.247%,17.143% 71.868%,10.571% 79.041%,4.000% 94.725%)"></div>
+<div class="sp-chart-stroke sp-chart-val" style="clip-path:polygon(4.000% 18.669%,10.571% 14.900%,17.143% 12.834%,23.714% 11.618%,30.286% 9.916%,36.857% 9.186%,43.429% 10.159%,50.000% 11.375%,56.571% 8.335%,63.143% 7.241%,69.714% 6.268%,76.286% 7.484%,82.857% 5.539%,89.429% 5.174%,96.000% 9.429%,96.000% 10.469%,89.429% 6.214%,82.857% 6.579%,76.286% 8.524%,69.714% 7.308%,63.143% 8.281%,56.571% 9.375%,50.000% 12.415%,43.429% 11.199%,36.857% 10.226%,30.286% 10.956%,23.714% 12.658%,17.143% 13.874%,10.571% 15.940%,4.000% 19.709%)"></div>
+<span class="sp-chart-tick" style="left:4.000%">1</span>
+<span class="sp-chart-tick" style="left:17.143%">3</span>
+<span class="sp-chart-tick" style="left:30.286%">5</span>
+<span class="sp-chart-tick" style="left:43.429%">7</span>
+<span class="sp-chart-tick" style="left:56.571%">9</span>
+<span class="sp-chart-tick" style="left:69.714%">11</span>
+<span class="sp-chart-tick" style="left:82.857%">13</span>
+<span class="sp-chart-tick" style="left:96.000%">15</span>
+</div>
+<div class="sp-chart-xlabel">Epoch</div>
+</div>
+</div>
+</div>
+<figcaption>Training and validation loss and accuracy over 15 epochs. Curves traced from the original report plots; plotted values are approximate.</figcaption>
 </figure>
 </section>
 

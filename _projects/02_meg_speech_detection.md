@@ -42,6 +42,25 @@ related_publications: false
 .speech-project .sp-refs { list-style:none; padding-left:0; }
 .speech-project .sp-refs li + li { margin-top:.6rem; }
 @media(max-width:650px) { .speech-project .sp-arch { grid-template-columns:1fr; } .speech-project .sp-arch img { max-height:390px; } .speech-project .sp-arrow { display:none; } .speech-project .sp-stage { flex-basis:40%; } .speech-project .sp-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .speech-project .sp-figure { padding:6px; } }
+
+.speech-project .sp-arch { align-items:stretch; gap:1rem; grid-template-columns:minmax(0,1.38fr) minmax(0,1fr); }
+.speech-project .sp-diagram { display:flex; flex-direction:column; height:100%; padding:1rem .9rem; border:1px solid var(--sp-border); border-radius:10px; background:var(--global-card-bg-color); }
+.speech-project .sp-diagram figcaption { font-size:.95rem; font-weight:600; text-align:left; opacity:1; margin:0 0 .85rem; padding:0 0 .65rem; border-bottom:1px solid var(--sp-border); color:var(--global-text-color); }
+.speech-project .sp-flow { display:flex; flex-direction:column; align-items:stretch; justify-content:center; flex:1; gap:0; }
+.speech-project .sp-node { min-width:0; border:1px solid var(--sp-border); border-radius:7px; background:var(--global-bg-color); padding:.55rem .65rem; text-align:center; line-height:1.35; flex:1; }
+.speech-project .sp-node strong { display:block; font-size:.86rem; font-weight:600; color:var(--global-text-color); overflow-wrap:normal; }
+.speech-project .sp-node small { display:block; opacity:.8; margin-top:.25rem; font-size:.73rem; line-height:1.35; }
+.speech-project .sp-node.sp-key { border-color:var(--sp-accent); background:var(--global-bg-color); background:color-mix(in srgb,var(--sp-accent) 8%,var(--global-bg-color)); }
+.speech-project .sp-node.sp-key strong { color:var(--sp-accent); }
+.speech-project .sp-flow-row { display:flex; align-items:stretch; gap:.35rem; min-width:0; }
+.speech-project .sp-flow-row .sp-node { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.speech-project .sp-connector { display:flex; flex:none; align-items:center; justify-content:center; color:var(--sp-accent); font-size:1.04rem; line-height:1; height:1.1rem; }
+.speech-project .sp-flow-row .sp-connector { align-self:center; height:auto; }
+.speech-project .sp-flow-caption { font-size:.73rem; text-align:center; opacity:.78; margin:.3rem 0 0; line-height:1.4; }
+.speech-project .sp-encoder-box { border:1px solid var(--sp-border); border-radius:8px; padding:.55rem; margin:0; background:transparent; }
+.speech-project .sp-encoder-title { color:var(--sp-accent); font-size:.74rem; font-weight:600; margin:0 0 .55rem; text-align:center; }
+@media(max-width:760px) { .speech-project .sp-arch { grid-template-columns:minmax(0,1fr); } .speech-project .sp-diagram { height:auto; } }
+@media(max-width:370px) { .speech-project .sp-flow-row { gap:.15rem; } .speech-project .sp-node { padding:.45rem .3rem; } .speech-project .sp-node strong { font-size:.77rem; } }
 </style>
 
 <div class="speech-project">
@@ -119,13 +138,45 @@ Your browser does not support embedded video.
 <div class="sp-stage"><strong>Linear classifier</strong><small>Speech / silence</small></div>
 </div>
 <div class="sp-arch">
-<figure>
-<img class="sp-figure" src="{{ '/assets/img/meg_speech_model_architecture.png' | relative_url }}" alt="Original CNN Transformer speech detection model architecture, with three convolutional layers, positional embedding, two encoder layers, adaptive pooling and linear classifier" loading="lazy">
-<figcaption>Overall CNN–Transformer architecture.</figcaption>
+<figure class="sp-diagram" aria-label="Full CNN Transformer speech detection architecture">
+<figcaption>CNN–Transformer architecture</figcaption>
+<div class="sp-flow">
+<div class="sp-node sp-key"><strong>MEG recordings</strong><small>23 sensors × 200 time points</small></div>
+<div class="sp-connector" aria-hidden="true">↓</div>
+<div class="sp-flow-row">
+<div class="sp-node"><strong>Conv1D</strong></div><span class="sp-connector" aria-hidden="true">→</span>
+<div class="sp-node"><strong>Conv1D</strong></div><span class="sp-connector" aria-hidden="true">→</span>
+<div class="sp-node"><strong>Conv1D</strong></div>
+</div>
+<div class="sp-flow-caption">128 features × 50 time steps</div>
+<div class="sp-connector" aria-hidden="true">↓</div>
+<div class="sp-node"><strong>Positional embedding</strong><small>50 temporal tokens, 128 dimensions</small></div>
+<div class="sp-connector" aria-hidden="true">↓</div>
+<div class="sp-node sp-key"><strong>Transformer encoder × 2</strong><small>8 attention heads · GELU activation</small></div>
+<div class="sp-connector" aria-hidden="true">↓</div>
+<div class="sp-flow-row"><div class="sp-node"><strong>Adaptive average pooling</strong><small>128 × 10</small></div><span class="sp-connector" aria-hidden="true">→</span><div class="sp-node"><strong>Flatten</strong><small>1280 features</small></div></div>
+<div class="sp-connector" aria-hidden="true">↓</div>
+<div class="sp-flow-row"><div class="sp-node"><strong>Linear</strong><small>1 output logit</small></div><span class="sp-connector" aria-hidden="true">→</span><div class="sp-node sp-key"><strong>Probability</strong><small>Speech / silence</small></div></div>
+</div>
 </figure>
-<figure>
-<img class="sp-figure" src="{{ '/assets/img/meg_speech_encoder_architecture.png' | relative_url }}" alt="Original Transformer encoder architecture showing positional embeddings, normalization, multi-head attention and feed-forward network" loading="lazy">
-<figcaption>Transformer encoder structure.</figcaption>
+<figure class="sp-diagram" aria-label="Transformer encoder structure with positional embeddings and two encoder layers">
+<figcaption>Transformer encoder structure</figcaption>
+<div class="sp-flow">
+<div class="sp-node sp-key"><strong>Output embeddings from CNN</strong><small>50 tokens × 128 features</small></div>
+<div class="sp-connector" aria-hidden="true">↓</div>
+<div class="sp-node"><strong>+ Positional embedding</strong></div>
+<div class="sp-connector" aria-hidden="true">↓</div>
+<div class="sp-encoder-box">
+<div class="sp-encoder-title">Encoder layer × 2</div>
+<div class="sp-node"><strong>Layer normalization</strong></div>
+<div class="sp-connector" aria-hidden="true">↓</div>
+<div class="sp-node sp-key"><strong>Multi-head attention</strong><small>8 heads</small></div>
+<div class="sp-connector" aria-hidden="true">↓</div>
+<div class="sp-node"><strong>Layer normalization</strong></div>
+<div class="sp-connector" aria-hidden="true">↓</div>
+<div class="sp-node"><strong>Feed-forward network</strong><small>GELU activation</small></div>
+</div>
+</div>
 </figure>
 </div>
 <h3>Tensor dimensions</h3>

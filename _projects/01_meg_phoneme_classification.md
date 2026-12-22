@@ -12,6 +12,12 @@ related_publications: false
 
 This project investigates whether phoneme-level information can be decoded from magnetoencephalography (MEG) recordings of a listener during continuous speech perception. It was undertaken as part of the phoneme classification track of the PNPL 2025 competition.
 
+<video controls preload="metadata" width="100%">
+  <source src="/assets/video/phoneme_classification.mp4" type="video/mp4">
+</video>
+
+<p class="caption">Phoneme classification task demonstration. Source: PNPL 2025.</p>
+
 ## Dataset and task
 
 The LibriBrain dataset contains time-aligned MEG recordings and phoneme annotations from audiobook listening sessions. The task is to distinguish 39 ARPAbet phoneme classes from MEG signal segments. Class imbalance and the low signal-to-noise ratio of non-invasive recordings make this a challenging multiclass classification problem.

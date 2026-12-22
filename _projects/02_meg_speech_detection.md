@@ -12,6 +12,12 @@ related_publications: false
 
 This project addresses the speech detection track of the PNPL 2025 competition. The objective is to identify whether a segment of MEG recorded during audiobook listening corresponds to speech or silence in the auditory stimulus.
 
+<video controls preload="metadata" width="100%">
+  <source src="/assets/video/speech_detection.mp4" type="video/mp4">
+</video>
+
+<p class="caption">Speech detection task demonstration. Source: PNPL 2025.</p>
+
 ## Dataset
 
 - LibriBrain MEG recordings from audiobook listening sessions

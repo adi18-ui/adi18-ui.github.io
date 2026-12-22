@@ -8,31 +8,197 @@ category: Research
 related_publications: false
 ---
 
-## Overview
+<style>
+.speech-project { --sp-accent: var(--global-theme-color); --sp-border: var(--global-divider-color); color: var(--global-text-color); }
+.speech-project .sp-meta { display:flex; flex-wrap:wrap; gap:.45rem 1.1rem; font-size:.89rem; margin:0 0 1.3rem; color:var(--sp-accent); }
+.speech-project .sp-section { margin:2.3rem 0; }
+.speech-project h2 { font-size:1.5rem; font-weight:600; margin:0 0 1rem; border-left:3px solid var(--sp-accent); padding-left:.75rem; line-height:1.35; }
+.speech-project h3 { font-size:1.07rem; font-weight:600; margin:1.25rem 0 .5rem; }
+.speech-project p, .speech-project li { line-height:1.7; }
+.speech-project .sp-lead { font-size:1.04rem; }
+.speech-project .sp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:.7rem; margin:1.1rem 0; }
+.speech-project .sp-card { border:1px solid var(--sp-border); border-radius:9px; background:var(--global-card-bg-color); padding:.85rem 1rem; }
+.speech-project .sp-stat { display:block; font-size:1.55rem; font-weight:600; color:var(--sp-accent); line-height:1.3; }
+.speech-project .sp-label { font-size:.87rem; }
+.speech-project figure { margin:1.1rem 0; min-width:0; }
+.speech-project .sp-figure { display:block; border-radius:8px; width:100%; height:auto; background:white; padding:12px; }
+.speech-project figcaption { text-align:center; font-size:.82rem; opacity:.8; margin:.45rem 0; }
+.speech-project video { width:100%; border-radius:8px; display:block; background:#000; }
+.speech-project .sp-arch { display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(0,1fr); align-items:start; gap:1rem; }
+.speech-project .sp-arch figure { margin:0; }
+.speech-project .sp-arch img { max-height:460px; object-fit:contain; }
+.speech-project .sp-table { overflow-x:auto; margin:1rem 0; }
+.speech-project table { min-width:420px; width:100%; border-collapse:collapse; font-size:.89rem; }
+.speech-project th, .speech-project td { text-align:left; padding:.55rem .7rem; border-bottom:1px solid var(--sp-border); vertical-align:top; }
+.speech-project th { color:var(--sp-accent); font-weight:600; }
+.speech-project .sp-note { border-left:3px solid var(--sp-accent); padding:.6rem .85rem; background:var(--global-card-bg-color); border-radius:0 6px 6px 0; }
+.speech-project .sp-note p { margin:0; }
+.speech-project .sp-pipeline { display:flex; align-items:stretch; flex-wrap:wrap; gap:.45rem; margin:1rem 0 1.4rem; }
+.speech-project .sp-stage { flex:1 1 110px; padding:.7rem .55rem; border:1px solid var(--sp-border); border-radius:7px; text-align:center; background:var(--global-card-bg-color); }
+.speech-project .sp-stage strong { display:block; font-size:.89rem; color:var(--sp-accent); }
+.speech-project .sp-stage small { display:block; font-size:.75rem; margin-top:.25rem; }
+.speech-project .sp-arrow { align-self:center; color:var(--sp-accent); }
+.speech-project .sp-matrix { max-width:490px; margin-left:auto; margin-right:auto; }
+.speech-project .sp-refs { list-style:none; padding-left:0; }
+.speech-project .sp-refs li + li { margin-top:.6rem; }
+@media(max-width:650px) { .speech-project .sp-arch { grid-template-columns:1fr; } .speech-project .sp-arch img { max-height:390px; } .speech-project .sp-arrow { display:none; } .speech-project .sp-stage { flex-basis:40%; } .speech-project .sp-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .speech-project .sp-figure { padding:6px; } }
+</style>
 
-This project addresses the speech detection track of the PNPL 2025 competition. The objective is to identify whether a segment of MEG recorded during audiobook listening corresponds to speech or silence in the auditory stimulus.
+<div class="speech-project">
+<div class="sp-meta">
+<span>PNPL 2025 · NeurIPS Competition Track</span>
+<span>Research internship · IIT Madras</span>
+<span>MEG · Neural Decoding · Deep Learning</span>
+</div>
 
-<video controls preload="metadata" width="100%">
-  <source src="/assets/video/speech_detection.mp4" type="video/mp4">
+<section class="sp-section" style="margin-top:0">
+<h2>Research overview</h2>
+<p class="sp-lead">How can we identify moments of speech perception directly from non-invasive brain recordings? This project investigates binary speech-versus-silence detection using magnetoencephalography (MEG), as part of the 2025 Phoneme Neural Processing and Learning (PNPL) competition.</p>
+<p>Unlike speech recognition from an audio waveform, the model receives neural recordings from a participant listening to audiobooks. The objective is to predict whether the corresponding auditory stimulus contains speech or silence. This is a foundational step toward more expressive non-invasive neural speech decoding systems, rather than a system for decoding speech production or imagined speech.</p>
+<div class="sp-grid">
+<div class="sp-card"><span class="sp-stat">50+ h</span><span class="sp-label">Within-subject MEG data</span></div>
+<div class="sp-card"><span class="sp-stat">306</span><span class="sp-label">MEG sensors available</span></div>
+<div class="sp-card"><span class="sp-stat">250 Hz</span><span class="sp-label">Competition sampling rate</span></div>
+<div class="sp-card"><span class="sp-stat">0.8 s</span><span class="sp-label">Input window length</span></div>
+</div>
+<figure>
+<video controls playsinline preload="metadata" poster="{{ '/assets/img/speech_detection.png' | relative_url }}">
+<source src="{{ '/assets/video/speech_detection.mp4' | relative_url }}" type="video/mp4">
+Your browser does not support embedded video.
 </video>
+<figcaption>Speech detection task demonstration. Source: <a href="https://libribrain.com/editions/2025/">PNPL 2025 / LibriBrain</a>.</figcaption>
+</figure>
+</section>
 
-<p class="caption">Speech detection task demonstration. Source: PNPL 2025.</p>
+<section class="sp-section">
+<h2>Dataset &amp; problem formulation</h2>
+<p>The LibriBrain dataset comprises more than 50 hours of MEG recordings from a single participant listening to seven Sherlock Holmes audiobooks from LibriVox. Its depth makes it suitable for investigating temporal patterns of neural responses to naturalistic speech.</p>
+<p>The recordings were acquired using a MEGIN Triux Neo system in a magnetically shielded room with head-position monitoring. MEG was recorded with 102 magnetometers and 204 planar gradiometers, alongside auxiliary EOG, ECG and EMG signals used to monitor physiological artifacts.</p>
+<div class="sp-table">
+<table>
+<thead><tr><th>Recording / task parameter</th><th>Specification</th></tr></thead>
+<tbody>
+<tr><td>Original sampling rate</td><td>1,000 Hz</td></tr>
+<tr><td>Acquisition filtering</td><td>0.01–330 Hz bandpass; 50 and 100 Hz notch filters</td></tr>
+<tr><td>Competition data sampling rate</td><td>250 Hz (4 ms per sample)</td></tr>
+<tr><td>Window size</td><td>0.8 seconds / 200 time points</td></tr>
+<tr><td>Model input channels</td><td>23 auditory-sensitive MEG sensors selected from 306</td></tr>
+<tr><td>Binary target</td><td>0 = Silence; 1 = Speech</td></tr>
+</tbody>
+</table>
+</div>
+</section>
 
-## Dataset
+<section class="sp-section">
+<h2>Signal preprocessing</h2>
+<p>Neural measurements contain physiological artifacts as well as activity related to speech perception. Our preprocessing focused on making the recordings suitable for temporal learning:</p>
+<ul>
+<li><strong>Z-score normalization:</strong> standardize signal amplitudes and reduce variation in scale.</li>
+<li><strong>Independent component analysis (ICA):</strong> identify and remove components associated with eye movements, heartbeat and breathing.</li>
+<li><strong>Sensor selection:</strong> restrict the model input to 23 sensors sensitive to auditory-cortical activity.</li>
+<li><strong>Windowing:</strong> organize time-aligned MEG segments into 200-sample input windows.</li>
+</ul>
+<figure>
+<img class="sp-figure" src="{{ '/assets/img/meg_speech_ica.png' | relative_url }}" alt="Independent components of MEG before and after removing noisy components" loading="lazy">
+<figcaption>Independent component analysis and artifact removal, as documented in the project report.</figcaption>
+</figure>
+<figure>
+<img class="sp-figure" src="{{ '/assets/img/meg_speech_heartbeat.png' | relative_url }}" alt="Example of heartbeat-related interference in neural recordings" loading="lazy">
+<figcaption>Physiological interference associated with heartbeat in sample recordings.</figcaption>
+</figure>
+</section>
 
-- LibriBrain MEG recordings from audiobook listening sessions
-- 306 MEG sensors, including 102 magnetometers and 204 planar gradiometers
-- Competition sampling rate: 250 Hz
-- Input windows: 0.8 seconds (200 time points)
+<section class="sp-section">
+<h2>Model architecture</h2>
+<p>The attention-based model combines local temporal feature extraction with an encoder-only Transformer. Three one-dimensional convolutional layers transform the input into a compact sequence of feature vectors. Positional embeddings retain temporal order; two Transformer encoder layers with eight attention heads and GELU activation learn contextual dependencies across the sequence. An adaptive average pooling layer, flattening and a linear classification head produce one binary prediction per window.</p>
+<div class="sp-pipeline" aria-label="Model pipeline">
+<div class="sp-stage"><strong>MEG input</strong><small>23 × 200</small></div><span class="sp-arrow" aria-hidden="true">→</span>
+<div class="sp-stage"><strong>Conv1D × 3</strong><small>128 × 50</small></div><span class="sp-arrow" aria-hidden="true">→</span>
+<div class="sp-stage"><strong>Transformer × 2</strong><small>50 temporal tokens</small></div><span class="sp-arrow" aria-hidden="true">→</span>
+<div class="sp-stage"><strong>Adaptive pooling</strong><small>128 × 10</small></div><span class="sp-arrow" aria-hidden="true">→</span>
+<div class="sp-stage"><strong>Linear classifier</strong><small>Speech / silence</small></div>
+</div>
+<div class="sp-arch">
+<figure>
+<img class="sp-figure" src="{{ '/assets/img/meg_speech_model_architecture.png' | relative_url }}" alt="Original CNN Transformer speech detection model architecture, with three convolutional layers, positional embedding, two encoder layers, adaptive pooling and linear classifier" loading="lazy">
+<figcaption>Overall CNN–Transformer architecture.</figcaption>
+</figure>
+<figure>
+<img class="sp-figure" src="{{ '/assets/img/meg_speech_encoder_architecture.png' | relative_url }}" alt="Original Transformer encoder architecture showing positional embeddings, normalization, multi-head attention and feed-forward network" loading="lazy">
+<figcaption>Transformer encoder structure.</figcaption>
+</figure>
+</div>
+<h3>Tensor dimensions</h3>
+<div class="sp-table">
+<table>
+<thead><tr><th>Stage</th><th>Output shape</th></tr></thead>
+<tbody>
+<tr><td>Input MEG batch</td><td>(32, 23, 200)</td></tr>
+<tr><td>Three Conv1D layers</td><td>(32, 128, 50)</td></tr>
+<tr><td>Transpose to temporal tokens</td><td>(32, 50, 128)</td></tr>
+<tr><td>Two Transformer encoders</td><td>(32, 50, 128)</td></tr>
+<tr><td>Transpose back</td><td>(32, 128, 50)</td></tr>
+<tr><td>Adaptive average pooling</td><td>(32, 128, 10)</td></tr>
+<tr><td>Flatten</td><td>(32, 1280)</td></tr>
+<tr><td>Linear output</td><td>(32, 1)</td></tr>
+</tbody>
+</table>
+</div>
+</section>
 
-## Methodology
+<section class="sp-section">
+<h2>Training &amp; class imbalance</h2>
+<p>Speech occurs considerably more frequently than silence in the training data. An early binary cross-entropy experiment achieved approximately 89% accuracy but a macro-F1 below 0.50, illustrating how a majority-class bias can make accuracy misleading.</p>
+<p>We adopted focal loss to downweight easily classified examples and concentrate learning on difficult predictions. This helped address weaker performance on silence segments. Macro-F1, the unweighted average of per-class F1 scores, was used for evaluation so both classes contribute equally.</p>
+<div class="sp-table">
+<table>
+<thead><tr><th>Training parameter</th><th>Configuration</th></tr></thead>
+<tbody>
+<tr><td>Optimizer</td><td>AdamW</td></tr>
+<tr><td>Learning rate</td><td>0.0001 (constant)</td></tr>
+<tr><td>Batch size</td><td>32</td></tr>
+<tr><td>Dropout rates</td><td>0.5, 0.25</td></tr>
+<tr><td>Loss function</td><td>Focal loss</td></tr>
+<tr><td>Epochs</td><td>15</td></tr>
+</tbody>
+</table>
+</div>
+<figure>
+<img class="sp-figure" src="{{ '/assets/img/meg_speech_training_curves.png' | relative_url }}" alt="Training and validation loss and accuracy curves over 15 epochs" loading="lazy">
+<figcaption>Training and validation loss (left) and accuracy (right), from the original report.</figcaption>
+</figure>
+</section>
 
-The preprocessing pipeline explored z-score normalization and independent component analysis (ICA) for artifact reduction. An auditory-sensitive subset of 23 sensors was used in the attention-based model.
+<section class="sp-section">
+<h2>Results &amp; analysis</h2>
+<div class="sp-grid">
+<div class="sp-card"><span class="sp-stat">0.72</span><span class="sp-label">Validation macro-F1</span></div>
+<div class="sp-card"><span class="sp-stat">0.63</span><span class="sp-label">Held-out macro-F1</span></div>
+</div>
+<p>These are the final evaluation scores of the attention-based experiment reported in the internship documentation, not leaderboard scores. The difference between validation and held-out performance suggests that generalization across recordings remains a challenge.</p>
+<figure class="sp-matrix">
+<img class="sp-figure" src="{{ '/assets/img/meg_speech_confusion_matrix.png' | relative_url }}" alt="Reported confusion matrix: true silence predicted as silence 4903 and speech 4385; true speech predicted as silence 3806 and speech 34944" loading="lazy">
+<figcaption>Confusion matrix from the project report. The report does not identify the evaluation split for this figure.</figcaption>
+</figure>
+<p>The confusion matrix illustrates why the minority silence class is especially important: the model recognizes many speech segments correctly, but confusion between silence and speech remains substantial.</p>
+</section>
 
-A one-dimensional convolutional feature extractor was followed by a Transformer encoder, adaptive average pooling, and a binary classifier. Focal loss was used to address the imbalance between speech and silence.
+<section class="sp-section">
+<h2>Challenges &amp; conclusions</h2>
+<ul>
+<li><strong>Residual artifacts:</strong> physiological noise remained even after signal cleaning, making neural patterns harder to distinguish.</li>
+<li><strong>Data scale:</strong> approximately 100 GB of data in the project workflow required careful loading, preprocessing and memory management.</li>
+<li><strong>Generalization:</strong> the validation-to-holdout gap highlights a possible distribution shift and motivates robust preprocessing and evaluation across recordings.</li>
+</ul>
+<p>The project demonstrates a complete neural time-series classification workflow, from large-scale MEG preprocessing to attention-based temporal modeling and class-balanced evaluation. It also underscores the importance of evaluating neural decoding models beyond raw accuracy.</p>
+</section>
 
-## Evaluation
-
-Macro-F1 was used rather than relying solely on accuracy, since an imbalanced dataset can yield misleadingly high accuracy. The attention-based experiment documented in the project report achieved a macro-F1 of 0.72 on the validation set and 0.63 on the held-out set.
-
-The performance difference highlighted the importance of addressing residual noise and possible distribution shifts across recordings.
+<section class="sp-section">
+<h2>Resources</h2>
+<ul class="sp-refs">
+<li><a href="https://libribrain.com/editions/2025/">PNPL 2025 Competition</a> — competition overview and benchmark.</li>
+<li><a href="https://arxiv.org/abs/2506.10165">The 2025 PNPL Competition: Speech Detection and Phoneme Classification in the LibriBrain Dataset</a> — competition paper.</li>
+<li><a href="https://arxiv.org/abs/2506.02098">LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale</a> — dataset paper.</li>
+</ul>
+</section>
+</div>

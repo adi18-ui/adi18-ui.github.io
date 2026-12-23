@@ -9,6 +9,26 @@ display_categories: [Research, Engineering]
 ---
 
 <style>
+  /* Projects page header — approved vertical-accent design. */
+  .post > .post-header {
+    border-left: 3px solid var(--global-theme-color);
+    padding: .06rem 0 .1rem 1rem;
+    margin-bottom: 2rem;
+  }
+  .post > .post-header .post-title {
+    font-size: clamp(2.1rem, 4vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.15;
+    text-transform: capitalize;
+    margin: 0 0 .45rem;
+  }
+  .post > .post-header .post-description {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--global-text-color);
+    color: color-mix(in srgb, var(--global-text-color) 78%, var(--global-bg-color));
+    margin: 0;
+  }
   .portfolio-projects {
     --project-accent: var(--global-theme-color);
     --project-border: var(--global-divider-color);
@@ -25,7 +45,7 @@ display_categories: [Research, Engineering]
   .portfolio-projects .portfolio-project-heading {
     font-size: 1.7rem;
     line-height: 1.35;
-    font-weight: 400;
+    font-weight: 600;
     color: var(--global-text-color);
     margin: 0;
     padding-bottom: .7rem;

@@ -12,7 +12,7 @@ related_publications: false
 
 This project investigates whether phoneme-level information can be decoded from magnetoencephalography (MEG) recordings of a listener during continuous speech perception. It was undertaken as part of the phoneme classification track of the PNPL 2025 competition.
 
-<video controls preload="metadata" width="100%">
+<video autoplay muted loop playsinline preload="auto" width="100%">
   <source src="/assets/video/phoneme_classification.mp4" type="video/mp4">
 </video>
 

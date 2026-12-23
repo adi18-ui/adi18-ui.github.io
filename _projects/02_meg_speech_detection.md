@@ -99,7 +99,7 @@ related_publications: false
 <div class="sp-card"><span class="sp-stat">0.8 s</span><span class="sp-label">Input window length</span></div>
 </div>
 <figure>
-<video controls playsinline preload="metadata" poster="{{ '/assets/img/speech_detection.png' | relative_url }}">
+<video autoplay muted loop playsinline preload="auto" poster="{{ '/assets/img/speech_detection.png' | relative_url }}">
 <source src="{{ '/assets/video/speech_detection.mp4' | relative_url }}" type="video/mp4">
 Your browser does not support embedded video.
 </video>

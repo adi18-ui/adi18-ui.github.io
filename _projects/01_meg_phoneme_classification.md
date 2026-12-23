@@ -16,7 +16,7 @@ This project investigates whether phoneme-level information can be decoded from 
 <video autoplay muted loop playsinline preload="auto" width="100%" style="display:block;height:auto;">
   <source src="/assets/video/phoneme_classification.mp4" type="video/mp4">
 </video>
-<span aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:15%;background:#fff;pointer-events:none;"></span>
+<span aria-hidden="true" style="position:absolute;top:0;left:0;width:25.5%;height:15%;background:#fff;pointer-events:none;"></span>
 </div>
 
 <p class="caption">Phoneme classification task demonstration. Source: PNPL 2025.</p>

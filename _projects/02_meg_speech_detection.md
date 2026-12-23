@@ -104,7 +104,7 @@ related_publications: false
 <source src="{{ '/assets/video/speech_detection.mp4' | relative_url }}" type="video/mp4">
 Your browser does not support embedded video.
 </video>
-<span aria-hidden="true" style="position:absolute;top:0;left:0;width:85%;height:15%;background:#fff;pointer-events:none;"></span>
+<span aria-hidden="true" style="position:absolute;top:0;left:0;width:25.5%;height:15%;background:#fff;pointer-events:none;"></span>
 </div>
 <figcaption>Speech detection task demonstration. Source: <a href="https://libribrain.com/editions/2025/">PNPL 2025 / LibriBrain</a>.</figcaption>
 </figure>

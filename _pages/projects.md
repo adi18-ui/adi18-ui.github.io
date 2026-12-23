@@ -13,55 +13,53 @@ display_categories: [Research, Engineering]
     --project-accent: var(--global-theme-color);
     --project-border: var(--global-divider-color);
     --project-muted: var(--global-text-color);
-    --project-muted: color-mix(in srgb, var(--global-text-color) 78%, var(--global-bg-color));
-    margin: 1.5rem 0 2rem;
-  }
-  .portfolio-projects .portfolio-project-section + .portfolio-project-section {
-    margin-top: 3.25rem;
+    --project-muted: color-mix(in srgb, var(--global-text-color) 85%, var(--global-bg-color));
+    margin: 1.6rem 0 2.5rem;
   }
   .portfolio-projects .portfolio-project-section {
     scroll-margin-top: 5rem;
   }
+  .portfolio-projects .portfolio-project-section + .portfolio-project-section {
+    margin-top: 3rem;
+  }
   .portfolio-projects .portfolio-project-heading {
-    font-size: 1.5rem;
-    line-height: 1.4;
-    font-weight: 600;
+    font-size: 1.7rem;
+    line-height: 1.35;
+    font-weight: 400;
     color: var(--global-text-color);
-    margin: 0 0 1.5rem;
+    margin: 0;
     padding-bottom: .7rem;
     border-bottom: 1px solid var(--project-border);
   }
-  .portfolio-projects .portfolio-project-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 2.25rem;
-  }
-  .portfolio-projects .portfolio-project-card {
-    box-sizing: border-box;
+  .portfolio-projects .portfolio-project-list {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    min-width: 0;
-    padding: 1.05rem;
-    border: 1px solid var(--project-border);
-    border-radius: 10px;
-    background: var(--global-card-bg-color);
-    text-decoration: none;
+  }
+  .portfolio-projects .portfolio-project-row {
+    display: grid;
+    grid-template-columns: minmax(0, 35%) minmax(0, 1fr) auto;
+    column-gap: clamp(1.25rem, 3vw, 2.2rem);
+    align-items: center;
+    padding: 1.45rem 0;
     color: var(--global-text-color);
-    transition: border-color .18s ease, box-shadow .18s ease;
-  }
-  .portfolio-projects .portfolio-project-card:hover,
-  .portfolio-projects .portfolio-project-card:focus-visible {
-    border-color: var(--project-accent);
     text-decoration: none;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+    min-width: 0;
   }
-  .portfolio-projects .portfolio-project-card:focus-visible {
+  .portfolio-projects .portfolio-project-row + .portfolio-project-row {
+    border-top: 1px solid var(--project-border);
+  }
+  .portfolio-projects .portfolio-project-row:hover,
+  .portfolio-projects .portfolio-project-row:focus-visible {
+    text-decoration: none;
+  }
+  .portfolio-projects .portfolio-project-row:focus-visible {
     outline: 2px solid var(--project-accent);
-    outline-offset: 3px;
+    outline-offset: 5px;
+    border-radius: 4px;
   }
   .portfolio-projects .portfolio-project-image {
     display: block;
+    grid-column: 1;
     width: 100%;
     height: auto;
     aspect-ratio: 2 / 1;
@@ -70,49 +68,77 @@ display_categories: [Research, Engineering]
     background: var(--global-bg-color);
   }
   .portfolio-projects .portfolio-project-body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: .15rem .2rem .25rem;
+    grid-column: 2;
+    min-width: 0;
   }
   .portfolio-projects .portfolio-project-body h3 {
-    margin: 0 0 .55rem;
+    margin: 0 0 .5rem;
     color: var(--global-text-color);
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: 1.32rem;
+    font-weight: 500;
     line-height: 1.35;
+    transition: color .18s ease;
+  }
+  .portfolio-projects .portfolio-project-row:hover h3,
+  .portfolio-projects .portfolio-project-row:focus-visible h3 {
+    color: var(--project-accent);
   }
   .portfolio-projects .portfolio-project-body p {
-    margin: 0 0 1.15rem;
+    margin: 0;
     color: var(--project-muted);
-    font-size: .95rem;
+    font-size: .98rem;
     line-height: 1.6;
   }
   .portfolio-projects .portfolio-project-link {
-    margin-top: auto;
+    grid-column: 3;
+    justify-self: end;
     color: var(--project-accent);
-    font-size: .9rem;
+    font-size: .92rem;
     font-weight: 500;
+    white-space: nowrap;
   }
   .portfolio-projects .portfolio-project-link span {
     display: inline-block;
-    margin-left: .25rem;
+    margin-left: .15rem;
     transition: transform .18s ease;
   }
-  .portfolio-projects .portfolio-project-card:hover .portfolio-project-link span {
+  .portfolio-projects .portfolio-project-row:hover .portfolio-project-link span {
     transform: translateX(3px);
   }
-  @media (max-width: 680px) {
-    .portfolio-projects .portfolio-project-grid {
+  @media (max-width: 767px) {
+    .portfolio-projects .portfolio-project-row {
+      grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+      column-gap: 1.3rem;
+      row-gap: .75rem;
+      padding: 1.35rem 0;
+    }
+    .portfolio-projects .portfolio-project-image {
+      grid-row: 1 / span 2;
+      align-self: center;
+    }
+    .portfolio-projects .portfolio-project-link {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+  @media (max-width: 480px) {
+    .portfolio-projects .portfolio-project-row {
       grid-template-columns: minmax(0, 1fr);
-      gap: 1.5rem;
+      gap: .9rem;
+      padding: 1.45rem 0;
+    }
+    .portfolio-projects .portfolio-project-image,
+    .portfolio-projects .portfolio-project-body,
+    .portfolio-projects .portfolio-project-link {
+      grid-column: 1;
+      grid-row: auto;
     }
     .portfolio-projects .portfolio-project-section + .portfolio-project-section {
       margin-top: 2.5rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .portfolio-projects .portfolio-project-card,
+    .portfolio-projects .portfolio-project-body h3,
     .portfolio-projects .portfolio-project-link span {
       transition: none;
     }
@@ -138,21 +164,21 @@ display_categories: [Research, Engineering]
     {% if site.enable_project_categories and page.display_categories %}
     <h2 class="portfolio-project-heading">{{ category | escape }}</h2>
     {% endif %}
-    <div class="portfolio-project-grid">
+    <div class="portfolio-project-list">
       {% for project in category_projects %}
       {% assign project_link = project.url | relative_url %}
       {% if project.redirect %}
       {% assign project_link = project.redirect %}
       {% endif %}
-      <a class="portfolio-project-card" href="{{ project_link | escape }}">
+      <a class="portfolio-project-row" href="{{ project_link | escape }}">
         {% if project.img %}
         <img class="portfolio-project-image" src="{{ project.img | relative_url }}" alt="" loading="lazy" decoding="async">
         {% endif %}
         <div class="portfolio-project-body">
           <h3>{{ project.title | escape }}</h3>
           <p>{{ project.description | escape }}</p>
-          <span class="portfolio-project-link">View project <span aria-hidden="true">→</span></span>
         </div>
+        <span class="portfolio-project-link">View project <span aria-hidden="true">→</span></span>
       </a>
       {% endfor %}
     </div>

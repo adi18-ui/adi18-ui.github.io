@@ -127,18 +127,6 @@ nav_order: 2
       <p class="exp-description">Developed neural decoding pipelines for speech detection and phoneme classification from MEG recordings for the NeurIPS 2025 PNPL LibriBrain Competition.</p>
     </div>
   </section>
-  <section class="exp-section" aria-labelledby="industry-experience">
-    <h2 class="exp-heading" id="industry-experience">Industry Experience</h2>
-    <div class="exp-card">
-      <div class="exp-card-header">
-        <div class="exp-organization">Ardent Computech Pvt. Ltd.</div>
-        <div class="exp-meta"><span class="exp-date">January 2026 – February 2026</span></div>
-      </div>
-      <h3 class="exp-role">Machine Learning &amp; Cloud Computing Intern</h3>
-      
-      <p class="exp-description">Developed a machine learning-based diabetes detection system using Django and deployed it on AWS.</p>
-    </div>
-  </section>
   <section class="exp-section" aria-labelledby="education">
     <h2 class="exp-heading" id="education">Education</h2>
     <div class="exp-card exp-compact">

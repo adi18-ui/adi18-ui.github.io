@@ -7,6 +7,15 @@ nav_order: 2
 ---
 
 <style>
+/* Match the Projects page title typography. */
+.post > .post-header .post-title {
+  font-size: clamp(2.1rem, 4vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-transform: capitalize;
+  margin: 0 0 .45rem;
+}
+
 .experience-page {
   --exp-accent: var(--global-theme-color);
   --exp-border: var(--global-divider-color);

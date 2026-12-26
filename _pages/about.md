@@ -6,7 +6,7 @@ subtitle: Computational Neuroscience · Brain-Computer Interfaces · Machine Lea
 
 profile:
   align: right
-  image: prof_pic.jpg
+  image: profile_avatar.png
   image_circular: false
 
 selected_papers: false

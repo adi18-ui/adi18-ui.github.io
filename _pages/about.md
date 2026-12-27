@@ -23,21 +23,39 @@ latest_posts:
   limit: 3
 ---
 
-I am Aditya Sahoo, with a background in Computer Science and Engineering from Haldia Institute of Technology, India.
+Hi, I'm Aditya, a Computer Science graduate interested in computational neuroscience and machine learning. I am particularly interested in understanding how information is represented in the brain and how these representations can be decoded from non-invasive neural recordings.
 
-My research interests lie at the intersection of computational neuroscience and machine learning. I am particularly interested in understanding how information is represented in the brain and how these representations can be decoded from non-invasive neural recordings such as EEG and MEG.
+My research so far has focused on neural speech decoding, brain–computer interfaces, and the analysis of functional and effective connectivity.
 
-My work has explored neural speech decoding, intent detection, and the analysis of functional and effective connectivity. I am also interested in developing computational methods to better understand the spatial and temporal dynamics of neural activity.
-
-### Research Interests
-
-- Neural Speech Decoding and Inner Speech
-- Brain-Computer Interfaces (BCIs)
-- Neural Signal Processing (EEG/MEG)
-- Functional and Effective Brain Connectivity
-- Machine Learning for Neural Time Series
+<ul class="portfolio-research-tags" aria-label="Research interests">
+  <li>Deep Learning</li>
+  <li>Computational Neuroscience</li>
+  <li>Speech Decoding</li>
+  <li>Neural Decoding</li>
+</ul>
 
 <style>
+.portfolio-research-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 1.75rem;
+}
+.portfolio-research-tags li {
+  display: inline-block;
+  margin: 0;
+  padding: .3rem .8rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  background-color: var(--global-bg-color);
+  background-color: color-mix(in srgb, var(--global-text-color) 5%, var(--global-bg-color));
+  color: var(--global-text-color);
+  font-size: .86rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
 .portfolio-contact {
   margin: 2rem 0 1.5rem;
   text-align: center;

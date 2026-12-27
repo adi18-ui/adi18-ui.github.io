@@ -67,7 +67,7 @@ nav_order: 2.5
         <figcaption>Training deep learning models for MEG-based speech detection during the PNPL 2025 competition.</figcaption>
       </figure>
       <p>Initially, I thought I would be working on language models, something related to my previous research. Instead, I was offered something I had no experience in: “Decoding Brain Signals”.</p>
-      <p>It was part of the NeurIPS 2025 PNPL competition, which consisted of two stages. Since my internship began in July, we had only one month remaining for the first stage: Speech Detection from MEG Signals.</p>
+      <p>It was part of the <strong>NeurIPS 2025 PNPL competition</strong>, which consisted of two stages. Since my internship began in July, we had only one month remaining for the first stage: <strong>Speech Detection</strong> from MEG Signals.</p>
       <p>The initial weeks were pretty chaotic for me, as I had never worked in a research lab before, read extensive research papers, or attended formal research meetings every day. Given the scale of the project, several other people joined our team, including two PhD researchers from the same lab.</p>
     </section>
 
@@ -78,7 +78,7 @@ nav_order: 2.5
         <img src="{{ '/assets/img/journey_iit_madras.webp' | relative_url }}" alt="A photograph of me during my IIT Madras research internship" loading="lazy" width="2048" height="1152">
         <figcaption>A moment from my first research internship at IIT Madras, 2025.</figcaption>
       </figure>
-      <p>I read a ton of research papers and experimented with various methods, hoping one of them might work for our case.</p>
+      <p>I read a ton of research papers and experimented with various methods, hoping one of them might work for our case. I learned a lot more by actually running algorithms and seeing how the results turned out than I ever did from just studying theory.</p>
       <p>Working with brain signals for over a month gave me an overall idea of what it was like to work with neural data. I learned about signal processing, dealing with noisy recordings, and domain shift. I also realised how important it was to understand the data itself rather than simply experimenting with different model architectures.</p>
       <p>One particularly exciting part of the experience was gaining access to the lab's A100 GPUs, which allowed me to run our experiments at lightning speed.</p>
       <p>Our team didn't secure the position we had hoped for on the leaderboard, but I gained tons of knowledge and experience working on the project.</p>
@@ -86,8 +86,8 @@ nav_order: 2.5
 
     <section class="journey-chapter" id="second-attempt">
       <h2>A Second Attempt</h2>
-      <p>The second stage of the PNPL 2025 competition focused on phoneme classification using the LibriBrain dataset.</p>
-      <p>We made a mistake that cost us several days by using the starter Colab notebook provided by the competition organisers. When our experiments weren't giving the expected results, we decided to return to our previous architecture and build upon it.</p>
+      <p>The second stage of the PNPL 2025 competition focused on <strong>Phoneme Classification</strong> using the LibriBrain dataset.</p>
+      <p>We lost a few days messing around with the starter Colab notebook from the organizers. It just wasn't giving us the results we wanted, so we scrapped that route, went back to our old architecture, and built on top of it instead.</p>
       <p>This time, we also experimented with signal averaging to reduce noise in the neural recordings. Fortunately, the second stage allowed us two full months to explore different methodologies without the same urgency we had experienced during the first stage.</p>
       <p>Ultimately, our team, “Mind Readers”, secured the 10th position on the final leaderboard. While we had hoped for a single-digit rank, the experience and learning I gained were truly rewarding.</p>
       <p>Later, I discovered that many of the top-ranked participants were PhD researchers from leading laboratories, which put our achievement into perspective, considering that we were working with brain data for the first time.</p>

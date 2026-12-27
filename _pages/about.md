@@ -69,6 +69,46 @@ For my final-year project, I worked on hostile content detection in Hindi under 
   line-height: 1.5;
   font-weight: 400;
 }
+.portfolio-manuscripts {
+  clear: both;
+  margin: 3rem 0 0;
+}
+.portfolio-manuscripts h2 {
+  font-size: 1.65rem;
+  font-weight: 600;
+  border-left: 3px solid var(--global-theme-color);
+  padding-left: .8rem;
+  margin: 0 0 1.35rem;
+}
+.portfolio-manuscript {
+  border-top: 1px solid var(--global-divider-color);
+  padding: 1.25rem 0 .25rem;
+}
+.portfolio-manuscript h3 {
+  font-size: 1.22rem;
+  line-height: 1.5;
+  font-weight: 600;
+  margin: 0 0 .5rem;
+}
+.portfolio-manuscript p {
+  margin: 0 0 .45rem;
+  line-height: 1.6;
+}
+.portfolio-manuscript-venue,
+.portfolio-manuscript-status {
+  color: var(--global-text-color-light);
+  font-size: .95rem;
+}
+.portfolio-manuscript-link {
+  display: inline-block;
+  margin-top: .4rem;
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
+.portfolio-manuscript-link:hover,
+.portfolio-manuscript-link:focus-visible {
+  text-decoration: underline;
+}
 .portfolio-contact {
   clear: both;
   margin: 3rem 0 1.5rem;
@@ -136,6 +176,17 @@ For my final-year project, I worked on hostile content detection in Hindi under 
   .portfolio-contact .portfolio-contact-links a { transition: none; }
 }
 </style>
+
+<section class="portfolio-manuscripts" aria-labelledby="manuscripts-heading">
+  <h2 id="manuscripts-heading">Manuscripts Under Review</h2>
+  <article class="portfolio-manuscript">
+    <h3>Hindi Hostile Content Detection Using Hybrid Transformer CNN Models</h3>
+    <p class="portfolio-manuscript-authors">Angana Chakraborty, <strong>Aditya Sahoo</strong></p>
+    <p class="portfolio-manuscript-venue">Submitted to the International Conference on Computer, Electrical and Communication Engineering (ICCECE 2027)</p>
+    <p class="portfolio-manuscript-status">Under review · November 2026</p>
+    <a class="portfolio-manuscript-link" href="{{ '/projects/04_hostile_content_detection/' | relative_url }}">View research project <span aria-hidden="true">→</span></a>
+  </article>
+</section>
 
 <div class="portfolio-contact">
   <div class="portfolio-contact-links" aria-label="Contact and professional profiles">

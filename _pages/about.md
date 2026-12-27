@@ -42,6 +42,26 @@ For my final-year project, I worked on **Hostile Content Detection in Hindi** un
 </div>
 
 <style>
+@media (min-width: 768px) {
+  .post > .post-header {
+    float: left;
+    width: calc(70% - 1.65rem);
+  }
+  .post > article > .profile.float-right {
+    width: 30%;
+    margin: 0 0 0 1.5rem;
+  }
+  .post > article > .profile.float-right figure {
+    margin-top: 0;
+  }
+  .post > article > .clearfix {
+    clear: left;
+  }
+  .post > article > .clearfix > p,
+  .post > article > .clearfix > .portfolio-research-tag-group {
+    max-width: calc(70% - 1.65rem);
+  }
+}
 .portfolio-research-tag-group {
   margin: 1.25rem 0 1.75rem;
 }
@@ -181,7 +201,7 @@ For my final-year project, I worked on **Hostile Content Detection in Hindi** un
   <h2 id="current-research-heading">Current Research</h2>
   <article class="portfolio-manuscript">
     <h3>Covert (Silent) Speech Decoding</h3>
-    <p>I am currently conducting independent research on covert speech decoding using the BCI Competition 2020 Track 3 dataset.</p>
+    <p>I am currently conducting independent research on covert speech decoding using the BCI Competition 2020 Track 3 dataset. My work focuses on exploring spatial and temporal patterns in EEG signals and developing deep learning models to improve the decoding of imagined speech.</p>
   </article>
 </section>
 

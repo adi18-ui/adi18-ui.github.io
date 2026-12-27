@@ -105,7 +105,7 @@ nav_order: 2.5
       <p>This was my first experience working directly with signal acquisition hardware. I learned about electrode placement, contact quality, and the practical challenges of recording neural and ocular signals.</p>
       <p>We initially experimented with deep learning models but eventually switched to a simpler rule-based approach, which was more suitable for real-time detection. Surprisingly, we spent more time debugging the entire system than improving the detection algorithm itself.</p>
       <p>By the end of the internship, we had built a working prototype that allowed users to select an on-screen object by deliberately blinking twice. The system was mainly tested on me.</p>
-      <p>The biggest lesson I learned from this internship was that more complex models don't always give better results. Sometimes, a simpler approach works better if we understand the signals and the hardware properly.</p>
+      <p>The biggest lesson I learned from this internship was that more complex models don't always give better results. But working on this project made me realise that sometimes, understanding the data and the system itself matters more than the complexity of the model we use.</p>
     </section>
 
   </div>

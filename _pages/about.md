@@ -177,6 +177,15 @@ For my final-year project, I worked on hostile content detection in Hindi under 
 }
 </style>
 
+<section class="portfolio-manuscripts" aria-labelledby="current-research-heading">
+  <h2 id="current-research-heading">Current Research</h2>
+  <article class="portfolio-manuscript">
+    <h3>Covert (Silent) Speech Decoding</h3>
+    <p>I am currently exploring how imagined speech can be decoded from EEG signals, starting with reproducing and evaluating the FAST architecture on the BCI Competition 2020 Track 3 dataset.</p>
+    <a class="portfolio-manuscript-link" href="https://github.com/adi18-ui/BCI-decoding" target="_blank" rel="noopener noreferrer">View GitHub repository <span aria-hidden="true">→</span></a>
+  </article>
+</section>
+
 <section class="portfolio-manuscripts" aria-labelledby="manuscripts-heading">
   <h2 id="manuscripts-heading">Manuscripts Under Review</h2>
   <article class="portfolio-manuscript">

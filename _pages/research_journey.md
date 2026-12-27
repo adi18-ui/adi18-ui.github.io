@@ -45,8 +45,8 @@ nav_order: 2.5
       <a href="#discovering-research" aria-current="location">Discovering Research</a>
       <a href="#language-to-brain">From Language Models to Brain Models</a>
       <a href="#learning-through-experimentation">Learning Through Experimentation</a>
-      <a href="#second-attempt">A Second Attempt</a>
-      <a href="#building-bcis">Building Brain–Computer Interfaces</a>
+      <a href="#second-attempt">Beyond Speech Detection</a>
+      <a href="#building-bcis">Brain Computer Interfaces</a>
     </nav>
   </aside>
   <div class="journey-content">
@@ -66,7 +66,7 @@ nav_order: 2.5
         <img src="{{ '/assets/img/journey_iit_experiments.webp' | relative_url }}" alt="My laptop running model training with research notes alongside during my IIT Madras internship" loading="lazy" width="2048" height="1152">
         <figcaption>Training deep learning models for MEG-based speech detection during the PNPL 2025 competition.</figcaption>
       </figure>
-      <p>Initially, I thought I would be working on language models, something related to my previous research. Instead, I was offered something I had no experience in: “Decoding Brain Signals”.</p>
+      <p>Initially, I thought I would be working on language models, something related to my previous research. Instead, I was offered something I had no experience in: “Neural Signal Decoding”.</p>
       <p>It was part of the <strong>NeurIPS 2025 PNPL competition</strong>, which consisted of two stages. Since my internship began in July, we had only one month remaining for the first stage: <strong>Speech Detection</strong> from MEG Signals.</p>
       <p>The initial weeks were pretty chaotic for me, as I had never worked in a research lab before, read extensive research papers, or attended formal research meetings every day. Given the scale of the project, several other people joined our team, including two PhD researchers from the same lab.</p>
     </section>
@@ -85,7 +85,7 @@ nav_order: 2.5
     </section>
 
     <section class="journey-chapter" id="second-attempt">
-      <h2>A Second Attempt</h2>
+      <h2>Beyond Speech Detection</h2>
       <p>The second stage of the PNPL 2025 competition focused on <strong>Phoneme Classification</strong> using the LibriBrain dataset.</p>
       <p>We lost a few days messing around with the starter Colab notebook from the organizers. It just wasn't giving us the results we wanted, so we scrapped that route, went back to our old architecture, and built on top of it instead.</p>
       <p>This time, we also experimented with signal averaging to reduce noise in the neural recordings. Fortunately, the second stage allowed us two full months to explore different methodologies without the same urgency we had experienced during the first stage.</p>
@@ -94,7 +94,7 @@ nav_order: 2.5
     </section>
 
     <section class="journey-chapter" id="building-bcis">
-      <h2>From Decoding Brain Signals to Building Brain–Computer Interfaces</h2>
+      <h2>Brain Computer Interfaces</h2>
       <p>My second research internship was in May 2026 at IIIT Sri City. This time, I specifically applied for a BCI internship because, by then, I had decided that computational neuroscience was the field I wanted to work in.</p>
       <p>Initially, I was supposed to work on EEG-based intent detection, but the Emotiv headset we were planning to use turned out to be faulty. So, we decided to build our own DIY signal acquisition setup and switched our focus from intent detection to distinguishing deliberate double blinks from normal single blinks.</p>
       <p>Unlike my previous internship, where we had a readily available dataset, this time we built our own signal acquisition setup using an ESP32 and collected the data ourselves.</p>

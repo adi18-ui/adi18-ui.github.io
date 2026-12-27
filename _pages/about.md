@@ -37,7 +37,7 @@ For my final-year project, I worked on hostile content detection in Hindi under 
   </ul>
   <ul class="portfolio-research-tags">
     <li>Neural Decoding</li>
-    <li>Natural Language Processing (NLP)</li>
+    <li>Natural Language Processing</li>
   </ul>
 </div>
 
@@ -70,7 +70,10 @@ For my final-year project, I worked on hostile content detection in Hindi under 
   font-weight: 400;
 }
 .portfolio-contact {
-  margin: 2rem 0 1.5rem;
+  clear: both;
+  margin: 3rem 0 1.5rem;
+  padding: 1.5rem 0 .5rem;
+  border-top: 1px solid var(--global-divider-color);
   text-align: center;
 }
 .portfolio-contact .portfolio-contact-links {

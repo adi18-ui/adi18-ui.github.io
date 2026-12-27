@@ -27,21 +27,34 @@ Hi, I'm Aditya, a Computer Science graduate interested in computational neurosci
 
 My research so far has focused on neural speech decoding, brain–computer interfaces, and the analysis of functional and effective connectivity.
 
-<ul class="portfolio-research-tags" aria-label="Research interests">
-  <li>Deep Learning</li>
-  <li>Computational Neuroscience</li>
-  <li>Speech Decoding</li>
-  <li>Neural Decoding</li>
-</ul>
+For my final-year project, I worked on hostile content detection in Hindi under the guidance of Ms. Angana Chakraborty.
+
+<div class="portfolio-research-tag-group" role="group" aria-label="Research interests">
+  <ul class="portfolio-research-tags">
+    <li>Deep Learning</li>
+    <li>Computational Neuroscience</li>
+    <li>Speech Decoding</li>
+  </ul>
+  <ul class="portfolio-research-tags">
+    <li>Neural Decoding</li>
+    <li>Natural Language Processing (NLP)</li>
+  </ul>
+</div>
 
 <style>
+.portfolio-research-tag-group {
+  margin: 1.25rem 0 1.75rem;
+}
 .portfolio-research-tags {
   display: flex;
   flex-wrap: wrap;
   gap: .55rem;
   list-style: none;
   padding: 0;
-  margin: 1.25rem 0 1.75rem;
+  margin: 0;
+}
+.portfolio-research-tags + .portfolio-research-tags {
+  margin-top: .65rem;
 }
 .portfolio-research-tags li {
   display: inline-block;

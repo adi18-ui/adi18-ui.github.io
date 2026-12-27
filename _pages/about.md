@@ -49,7 +49,7 @@ For my final-year project, I worked on **Hostile Content Detection in Hindi** un
   }
   .post > article > .profile.float-right {
     width: 30%;
-    margin: 0 0 0 1.5rem;
+    margin: .75rem 0 0 1.5rem;
   }
   .post > article > .profile.float-right figure {
     margin-top: 0;
@@ -61,6 +61,9 @@ For my final-year project, I worked on **Hostile Content Detection in Hindi** un
   .post > article > .clearfix > .portfolio-research-tag-group {
     max-width: calc(70% - 1.65rem);
   }
+}
+.post > article > .clearfix > p {
+  text-align: justify;
 }
 .portfolio-research-tag-group {
   margin: 1.25rem 0 1.75rem;
@@ -91,7 +94,7 @@ For my final-year project, I worked on **Hostile Content Detection in Hindi** un
 }
 .portfolio-manuscripts {
   clear: both;
-  margin: 4.75rem 0 0;
+  margin: 4.275rem 0 0;
 }
 .portfolio-manuscripts h2 {
   font-size: 1.65rem;
@@ -131,7 +134,7 @@ For my final-year project, I worked on **Hostile Content Detection in Hindi** un
 }
 .portfolio-contact {
   clear: both;
-  margin: 3rem 0 1.5rem;
+  margin: 2.7rem 0 1.5rem;
   padding: 1.5rem 0 .5rem;
   border-top: 1px solid var(--global-divider-color);
   text-align: center;

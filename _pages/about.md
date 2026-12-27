@@ -27,7 +27,7 @@ Hi, I'm Aditya, a Computer Science graduate interested in computational neurosci
 
 My research so far has focused on neural speech decoding, brain–computer interfaces, and the analysis of functional and effective connectivity.
 
-For my final-year project, I worked on hostile content detection in Hindi under the guidance of Ms. Angana Chakraborty.
+For my final-year project, I worked on **Hostile Content Detection in Hindi** under the guidance of [Ms. Angana Chakraborty](https://hithaldia.ac.in/faculty-profile?id=17).
 
 <div class="portfolio-research-tag-group" role="group" aria-label="Research interests">
   <ul class="portfolio-research-tags">
@@ -71,7 +71,7 @@ For my final-year project, I worked on hostile content detection in Hindi under 
 }
 .portfolio-manuscripts {
   clear: both;
-  margin: 3rem 0 0;
+  margin: 4.75rem 0 0;
 }
 .portfolio-manuscripts h2 {
   font-size: 1.65rem;
@@ -181,8 +181,7 @@ For my final-year project, I worked on hostile content detection in Hindi under 
   <h2 id="current-research-heading">Current Research</h2>
   <article class="portfolio-manuscript">
     <h3>Covert (Silent) Speech Decoding</h3>
-    <p>I am currently exploring how imagined speech can be decoded from EEG signals, starting with reproducing and evaluating the FAST architecture on the BCI Competition 2020 Track 3 dataset.</p>
-    <a class="portfolio-manuscript-link" href="https://github.com/adi18-ui/BCI-decoding" target="_blank" rel="noopener noreferrer">View GitHub repository <span aria-hidden="true">→</span></a>
+    <p>I am currently conducting independent research on covert speech decoding using the BCI Competition 2020 Track 3 dataset.</p>
   </article>
 </section>
 

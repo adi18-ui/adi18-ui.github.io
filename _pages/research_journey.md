@@ -53,10 +53,10 @@ nav_order: 2.5
 
     <section class="journey-chapter" id="discovering-research">
       <h2>Discovering Research</h2>
-      <p>My background is primarily in computer science, having pursued a standard four-year B.Tech degree in India. In my second year, I had to choose between various fields, so I decided to start with machine learning. I had always wanted to conduct research, so I contacted my professor, Angana Chakraborty, for guidance.</p>
-      <p>That was my first time reading a research paper and trying to figure out how to understand and replicate it. I started working on “Detection of Hostile Content in Hindi Language”. Initially, I was completely clueless about language models like BERT and GPT, but I gradually developed a deeper understanding by implementing methods from research papers.</p>
-      <p>I spent an entire semester working on the project, but I didn't get any fruitful results. All my implementations performed below the benchmark, and newer methodologies, such as Graph Neural Networks, were completely unfamiliar to me.</p>
-      <p>I temporarily dropped the project as I needed to focus on my end-semester examinations.</p>
+      <p>My background is primarily in computer science, having pursued a four-year B.Tech degree in India. In my second year, I was exploring different fields and decided to start with machine learning. I had always wanted to conduct research, so I contacted my professor, Angana Chakraborty, for guidance. She asked me to read her ongoing work on hostile content detection in Hindi. At that time, I had no idea that this would eventually become my final-year project.</p>
+      <p>That was my first time reading a research paper and trying to understand and replicate its results. Initially, I was completely clueless about language models like BERT and GPT, but as I read more papers and implemented different methods, I slowly gained a better understanding of these models.</p>
+      <p>I spent an entire semester working on the project, but I didn't get any fruitful results. All my implementations performed below the benchmark, and newer methods, such as Graph Neural Networks, which I was asked to explore, were completely unfamiliar to me.</p>
+      <p>I temporarily dropped the project as I needed to focus on my end-semester examinations. Although I didn't get the results I had hoped for, I got first hand experience of what research was like. I wanted to explore it further which eventually led me to apply for research internship in my 3rd year.</p>
     </section>
 
     <section class="journey-chapter" id="language-to-brain">

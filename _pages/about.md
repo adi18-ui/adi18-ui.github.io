@@ -27,7 +27,7 @@ Hi, I'm Aditya, a Computer Science graduate interested in computational neurosci
 
 My research so far has focused on neural speech decoding, brain–computer interfaces, and the analysis of functional and effective connectivity.
 
-For my final-year project, I worked on **Hostile Content Detection in Hindi** under the guidance of [Ms. Angana Chakraborty](https://hithaldia.ac.in/faculty-profile?id=17).
+For my final-year project, I worked on <strong class="portfolio-about-highlight">Hostile Content Detection in Hindi</strong> under the guidance of <a class="portfolio-about-highlight" href="https://hithaldia.ac.in/faculty-profile?id=17">Ms. Angana Chakraborty</a>.
 
 <div class="portfolio-research-tag-group" role="group" aria-label="Research interests">
   <ul class="portfolio-research-tags">
@@ -64,6 +64,10 @@ For my final-year project, I worked on **Hostile Content Detection in Hindi** un
 }
 .post > article > .clearfix > p {
   text-align: justify;
+}
+.portfolio-about-highlight {
+  color: var(--global-theme-color);
+  font-weight: 700;
 }
 .portfolio-research-tag-group {
   margin: 1.25rem 0 1.75rem;

@@ -69,6 +69,9 @@ For my final-year project, I worked on <strong class="portfolio-about-highlight"
   color: var(--global-theme-color);
   font-weight: 700;
 }
+strong.portfolio-about-highlight {
+  color: inherit;
+}
 .portfolio-research-tag-group {
   margin: 1.25rem 0 1.75rem;
 }

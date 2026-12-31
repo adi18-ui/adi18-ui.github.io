@@ -201,6 +201,10 @@ strong.portfolio-about-highlight {
   .portfolio-contact .portfolio-contact-links a:nth-child(odd) {
     border-left: 0;
   }
+  .portfolio-contact .portfolio-contact-links a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-contact .portfolio-contact-links a { transition: none; }
@@ -231,6 +235,7 @@ strong.portfolio-about-highlight {
     <a href="mailto:{{ site.data.socials.email | escape }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Email</span></a>
     <a href="https://github.com/{{ site.data.socials.github_username | escape }}" target="_blank" rel="external nofollow noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
     <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username | escape }}" target="_blank" rel="external nofollow noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+    <a href="https://x.com/latentbrain_uc" target="_blank" rel="external nofollow noopener"><i class="fa-brands fa-twitter" aria-hidden="true"></i><span>Twitter</span></a>
     <a href="{{ site.data.socials.cv_pdf | relative_url }}"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>CV</span></a>
   </div>
   <p class="portfolio-contact-note">{{ site.contact_note }}</p>

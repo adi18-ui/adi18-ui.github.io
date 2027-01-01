@@ -49,7 +49,7 @@ For my final-year project, I worked on <strong class="portfolio-about-highlight"
   }
   .post > article > .profile.float-right {
     width: 30%;
-    margin: .75rem 0 0 1.5rem;
+    margin: calc(.75rem + 6%) 0 0 1.5rem;
   }
   .post > article > .profile.float-right figure {
     margin-top: 0;

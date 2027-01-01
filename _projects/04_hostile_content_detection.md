@@ -214,14 +214,10 @@ related_publications: false
   </section>
 
   <section>
-    <h2>Manuscript Status &amp; Resources</h2>
+    <h2>Manuscript Status</h2>
     <div class="hp-note">
       <p><strong>Hindi Hostile Content Detection Using Hybrid Transformer CNN Models</strong><br>Submitted to the <a href="https://www.iccece.com/">International Conference on Computer, Electrical and Communication Engineering (ICCECE 2027)</a>. Currently under review.</p>
     </div>
     <p>This page presents an overview of the research and selected aggregate results. The full manuscript, source code, detailed architecture and training hyperparameters are not shared here while the paper is under review.</p>
-    <ul class="hp-refs">
-      <li><a href="https://arxiv.org/abs/2011.03588">Hostility Detection Dataset in Hindi</a> — benchmark dataset paper.</li>
-      <li><a href="https://arxiv.org/abs/2103.10730">MuRIL: Multilingual Representations for Indian Languages</a> — language model background.</li>
-    </ul>
   </section>
 </div>

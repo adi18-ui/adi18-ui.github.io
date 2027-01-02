@@ -79,6 +79,15 @@ related_publications: false
 .speech-project .sp-chart-tick { position:absolute; top:calc(100% + .4rem); transform:translateX(-50%); font-size:.7rem; line-height:1; opacity:.83; font-variant-numeric:tabular-nums; }
 .speech-project .sp-chart-xlabel { text-align:center; margin-top:1.55rem; font-size:.76rem; opacity:.85; }
 @media(max-width:760px) { .speech-project .sp-chart-row { grid-template-columns:minmax(0,1fr); } .speech-project .sp-chart-plot { height:225px; } }
+
+.speech-project .sp-cm { max-width:480px; margin:1.15rem auto; padding:.9rem 1rem 1rem; border:1px solid var(--sp-border); border-radius:10px; background:var(--global-card-bg-color); }
+.speech-project .sp-cm h3 { margin:0 0 .55rem; font-size:1rem; text-align:center; }
+.speech-project .sp-cm-axis-title { text-align:center; font-size:.8rem; margin:0 0 .45rem; opacity:.85; }
+.speech-project .sp-cm-grid { display:grid; grid-template-columns:minmax(70px,.8fr) repeat(2,minmax(0,1fr)); gap:4px; align-items:stretch; font-size:.8rem; text-align:center; }
+.speech-project .sp-cm-grid .sp-cm-label { align-self:center; font-weight:500; }
+.speech-project .sp-cm-count { display:flex; align-items:center; justify-content:center; min-height:clamp(65px,11vw,110px); border-radius:4px; font-size:1.05rem; font-weight:600; font-variant-numeric:tabular-nums; color:#12324d; }
+.speech-project .sp-cm-count.sp-cm-high { color:white; }
+.speech-project .sp-cm figcaption { margin:.75rem 0 0; line-height:1.5; }
 </style>
 
 <div class="speech-project">
@@ -205,7 +214,7 @@ Your browser does not support embedded video.
 
 <section class="sp-section">
 <h2>Training &amp; class imbalance</h2>
-<p>Speech occurs considerably more frequently than silence in the training data. An early binary cross-entropy experiment achieved approximately 89% accuracy but a macro-F1 below 0.50, illustrating how a majority-class bias can make accuracy misleading.</p>
+<p>Speech occurs considerably more frequently than silence in the training data. In an imbalanced dataset, a majority-class bias can make accuracy misleading.</p>
 <p>We adopted focal loss to downweight easily classified examples and concentrate learning on difficult predictions. This helped address weaker performance on silence segments. Macro-F1, the unweighted average of per-class F1 scores, was used for evaluation so both classes contribute equally.</p>
 <div class="sp-table">
 <table>
@@ -215,7 +224,7 @@ Your browser does not support embedded video.
 <tr><td>Learning rate</td><td>0.0001 (constant)</td></tr>
 <tr><td>Batch size</td><td>32</td></tr>
 <tr><td>Dropout rates</td><td>0.5, 0.25</td></tr>
-<tr><td>Loss function</td><td>Focal loss</td></tr>
+<tr><td>Loss function</td><td>Focal loss (α = 0.25, γ = 2)</td></tr>
 <tr><td>Epochs</td><td>15</td></tr>
 </tbody>
 </table>
@@ -224,16 +233,16 @@ Your browser does not support embedded video.
 <div class="sp-chart-legend"><span><i class="sp-chart-train"></i>Training</span><span><i class="sp-chart-val"></i>Validation</span></div>
 <div class="sp-chart-row">
 <div class="sp-chart-card"><h3>Loss</h3>
-<div class="sp-chart-axis" role="img" aria-label="Loss across 15 training epochs. Training and validation curves traced from the original report.">
+<div class="sp-chart-axis" role="img" aria-label="Loss across 15 epochs, taken from the saved notebook logs.">
 <div class="sp-chart-plot">
-<div class="sp-chart-gridline" style="top:0.000%"><span>0.028</span></div>
-<div class="sp-chart-gridline" style="top:20.000%"><span>0.027</span></div>
-<div class="sp-chart-gridline" style="top:40.000%"><span>0.026</span></div>
-<div class="sp-chart-gridline" style="top:60.000%"><span>0.025</span></div>
-<div class="sp-chart-gridline" style="top:80.000%"><span>0.024</span></div>
+<div class="sp-chart-gridline" style="top:9.091%"><span>0.028</span></div>
+<div class="sp-chart-gridline" style="top:27.273%"><span>0.027</span></div>
+<div class="sp-chart-gridline" style="top:45.455%"><span>0.026</span></div>
+<div class="sp-chart-gridline" style="top:63.636%"><span>0.025</span></div>
+<div class="sp-chart-gridline" style="top:81.818%"><span>0.024</span></div>
 <div class="sp-chart-gridline" style="top:100.000%"><span>0.023</span></div>
-<div class="sp-chart-stroke sp-chart-train" style="clip-path:polygon(4.000% 4.128%,10.571% 36.038%,17.143% 50.234%,23.714% 59.907%,30.286% 65.812%,36.857% 71.716%,43.429% 74.983%,50.000% 78.374%,56.571% 80.636%,63.143% 84.405%,69.714% 86.917%,76.286% 88.927%,82.857% 91.063%,89.429% 93.324%,96.000% 95.334%,96.000% 96.374%,89.429% 94.364%,82.857% 92.103%,76.286% 89.967%,69.714% 87.957%,63.143% 85.445%,56.571% 81.676%,50.000% 79.414%,43.429% 76.023%,36.857% 72.756%,30.286% 66.852%,23.714% 60.947%,17.143% 51.274%,10.571% 37.078%,4.000% 5.168%)"></div>
-<div class="sp-chart-stroke sp-chart-val" style="clip-path:polygon(4.000% 34.907%,10.571% 41.817%,17.143% 52.998%,23.714% 54.128%,30.286% 63.425%,36.857% 67.947%,43.429% 71.716%,50.000% 71.842%,56.571% 77.998%,63.143% 81.138%,69.714% 84.907%,76.286% 80.887%,82.857% 86.666%,89.429% 77.872%,96.000% 74.731%,96.000% 75.771%,89.429% 78.912%,82.857% 87.706%,76.286% 81.927%,69.714% 85.947%,63.143% 82.178%,56.571% 79.038%,50.000% 72.882%,43.429% 72.756%,36.857% 68.987%,30.286% 64.465%,23.714% 55.168%,17.143% 54.038%,10.571% 42.857%,4.000% 35.947%)"></div>
+<div class="sp-chart-stroke sp-chart-train" style="clip-path:polygon(4.000% 8.641%,10.571% 43.186%,17.143% 54.095%,23.714% 63.186%,30.286% 68.641%,36.857% 72.277%,43.429% 77.732%,50.000% 81.368%,56.571% 83.186%,63.143% 85.005%,69.714% 86.823%,76.286% 90.459%,82.857% 90.459%,89.429% 94.095%,96.000% 95.914%,96.000% 96.814%,89.429% 94.995%,82.857% 91.359%,76.286% 91.359%,69.714% 87.723%,63.143% 85.905%,56.571% 84.086%,50.000% 82.268%,43.429% 78.632%,36.857% 73.177%,30.286% 69.541%,23.714% 64.086%,17.143% 54.995%,10.571% 44.086%,4.000% 9.541%)"></div>
+<div class="sp-chart-stroke sp-chart-val" style="clip-path:polygon(4.000% 34.095%,10.571% 54.095%,17.143% 54.095%,23.714% 70.459%,30.286% 72.277%,36.857% 79.550%,43.429% 79.550%,50.000% 75.914%,56.571% 72.277%,63.143% 85.005%,69.714% 66.823%,76.286% 86.823%,82.857% 77.732%,89.429% 83.186%,96.000% 90.459%,96.000% 91.359%,89.429% 84.086%,82.857% 78.632%,76.286% 87.723%,69.714% 67.723%,63.143% 85.905%,56.571% 73.177%,50.000% 76.814%,43.429% 80.450%,36.857% 80.450%,30.286% 73.177%,23.714% 71.359%,17.143% 54.995%,10.571% 54.995%,4.000% 34.995%)"></div>
 <span class="sp-chart-tick" style="left:4.000%">1</span>
 <span class="sp-chart-tick" style="left:17.143%">3</span>
 <span class="sp-chart-tick" style="left:30.286%">5</span>
@@ -247,7 +256,7 @@ Your browser does not support embedded video.
 </div>
 </div>
 <div class="sp-chart-card"><h3>Accuracy</h3>
-<div class="sp-chart-axis" role="img" aria-label="Accuracy across 15 training epochs. Training and validation curves traced from the original report.">
+<div class="sp-chart-axis" role="img" aria-label="Accuracy across 15 epochs, taken from the saved notebook logs.">
 <div class="sp-chart-plot">
 <div class="sp-chart-gridline" style="top:6.667%"><span>0.84</span></div>
 <div class="sp-chart-gridline" style="top:20.000%"><span>0.82</span></div>
@@ -257,8 +266,8 @@ Your browser does not support embedded video.
 <div class="sp-chart-gridline" style="top:73.333%"><span>0.74</span></div>
 <div class="sp-chart-gridline" style="top:86.667%"><span>0.72</span></div>
 <div class="sp-chart-gridline" style="top:100.000%"><span>0.70</span></div>
-<div class="sp-chart-stroke sp-chart-train" style="clip-path:polygon(4.000% 93.685%,10.571% 78.001%,17.143% 70.828%,23.714% 66.207%,30.286% 64.262%,36.857% 60.979%,43.429% 59.764%,50.000% 58.791%,56.571% 57.575%,63.143% 55.873%,69.714% 55.144%,76.286% 53.928%,82.857% 52.469%,89.429% 52.712%,96.000% 50.767%,96.000% 51.807%,89.429% 53.752%,82.857% 53.509%,76.286% 54.968%,69.714% 56.184%,63.143% 56.913%,56.571% 58.615%,50.000% 59.831%,43.429% 60.804%,36.857% 62.019%,30.286% 65.302%,23.714% 67.247%,17.143% 71.868%,10.571% 79.041%,4.000% 94.725%)"></div>
-<div class="sp-chart-stroke sp-chart-val" style="clip-path:polygon(4.000% 18.669%,10.571% 14.900%,17.143% 12.834%,23.714% 11.618%,30.286% 9.916%,36.857% 9.186%,43.429% 10.159%,50.000% 11.375%,56.571% 8.335%,63.143% 7.241%,69.714% 6.268%,76.286% 7.484%,82.857% 5.539%,89.429% 5.174%,96.000% 9.429%,96.000% 10.469%,89.429% 6.214%,82.857% 6.579%,76.286% 8.524%,69.714% 7.308%,63.143% 8.281%,56.571% 9.375%,50.000% 12.415%,43.429% 11.199%,36.857% 10.226%,30.286% 10.956%,23.714% 12.658%,17.143% 13.874%,10.571% 15.940%,4.000% 19.709%)"></div>
+<div class="sp-chart-stroke sp-chart-train" style="clip-path:polygon(4.000% 96.483%,10.571% 77.617%,17.143% 71.083%,23.714% 66.217%,30.286% 63.683%,36.857% 62.083%,43.429% 59.750%,50.000% 58.283%,56.571% 57.550%,63.143% 56.150%,69.714% 55.683%,76.286% 54.417%,82.857% 52.817%,89.429% 52.750%,96.000% 51.683%,96.000% 52.583%,89.429% 53.650%,82.857% 53.717%,76.286% 55.317%,69.714% 56.583%,63.143% 57.050%,56.571% 58.450%,50.000% 59.183%,43.429% 60.650%,36.857% 62.983%,30.286% 64.583%,23.714% 67.117%,17.143% 71.983%,10.571% 78.517%,4.000% 97.383%)"></div>
+<div class="sp-chart-stroke sp-chart-val" style="clip-path:polygon(4.000% 25.683%,10.571% 15.550%,17.143% 13.217%,23.714% 10.483%,30.286% 10.150%,36.857% 8.217%,43.429% 7.950%,50.000% 9.950%,56.571% 12.483%,63.143% 5.817%,69.714% 6.083%,76.286% 5.083%,82.857% 11.150%,89.429% 5.817%,96.000% 5.483%,96.000% 6.383%,89.429% 6.717%,82.857% 12.050%,76.286% 5.983%,69.714% 6.983%,63.143% 6.717%,56.571% 13.383%,50.000% 10.850%,43.429% 8.850%,36.857% 9.117%,30.286% 11.050%,23.714% 11.383%,17.143% 14.117%,10.571% 16.450%,4.000% 26.583%)"></div>
 <span class="sp-chart-tick" style="left:4.000%">1</span>
 <span class="sp-chart-tick" style="left:17.143%">3</span>
 <span class="sp-chart-tick" style="left:30.286%">5</span>
@@ -272,22 +281,40 @@ Your browser does not support embedded video.
 </div>
 </div>
 </div>
-<figcaption>Training and validation loss and accuracy over 15 epochs. Curves traced from the original report plots; plotted values are approximate.</figcaption>
+<figcaption>Training and validation loss and accuracy over 15 epochs, taken directly from the focal-loss notebook's saved logs. The training accuracy uses a raw-logit threshold of 0.5, whereas validation uses a sigmoid-probability threshold of 0.5, so the accuracy curves are not directly comparable.</figcaption>
 </figure>
 </section>
 
 <section class="sp-section">
 <h2>Results &amp; analysis</h2>
+<p>For this experiment, we shuffled the dataset windows and used a 60/20/20 split for training, validation and testing. Each 200-sample window was assigned its majority label, with ties treated as silence. The scores below are from the saved focal-loss notebook, not from the competition leaderboard or an external holdout set.</p>
 <div class="sp-grid">
-<div class="sp-card"><span class="sp-stat">0.72</span><span class="sp-label">Validation macro-F1</span></div>
-<div class="sp-card"><span class="sp-stat">0.63</span><span class="sp-label">Held-out macro-F1</span></div>
+<div class="sp-card"><span class="sp-stat">0.730</span><span class="sp-label">Peak validation macro-F1 (epoch 13)</span></div>
+<div class="sp-card"><span class="sp-stat">0.720</span><span class="sp-label">Internal test macro-F1</span></div>
+<div class="sp-card"><span class="sp-stat">80.25%</span><span class="sp-label">Internal test accuracy</span></div>
 </div>
-<p>These are the final evaluation scores of the attention-based experiment reported in the internship documentation, not leaderboard scores. The difference between validation and held-out performance suggests that generalization across recordings remains a challenge.</p>
-<figure class="sp-matrix">
-<img class="sp-figure" src="{{ '/assets/img/meg_speech_confusion_matrix.png' | relative_url }}" alt="Reported confusion matrix: true silence predicted as silence 4903 and speech 4385; true speech predicted as silence 3806 and speech 34944" loading="lazy">
-<figcaption>Confusion matrix from the project report. The report does not identify the evaluation split for this figure.</figcaption>
+<p>Among the saved checkpoints, the one selected for best validation accuracy (epoch 12, 84.17%) also had the highest recorded test macro-F1. Its confusion matrix and per-class scores are shown below, based on 48,038 test windows.</p>
+<figure class="sp-cm">
+<h3>Confusion matrix</h3>
+<div class="sp-cm-axis-title">Predicted label</div>
+<div class="sp-cm-grid" role="img" aria-label="Internal test confusion matrix: true silence predicted as silence 6256 and speech 3032; true speech predicted as silence 6455 and speech 32295. Rows are true labels and columns are predicted labels.">
+<div class="sp-cm-label" style="font-size:.72rem;opacity:.8">True label</div><div class="sp-cm-label">Silence</div><div class="sp-cm-label">Speech</div>
+<div class="sp-cm-label">Silence</div><div class="sp-cm-count" style="background:#bcd8ee">6,256</div><div class="sp-cm-count" style="background:#e1eff9">3,032</div>
+<div class="sp-cm-label">Speech</div><div class="sp-cm-count" style="background:#b6d5ed">6,455</div><div class="sp-cm-count sp-cm-high" style="background:#12568c">32,295</div>
+</div>
+<figcaption>Internal test split · Best validation accuracy checkpoint · 48,038 windows.</figcaption>
 </figure>
-<p>The confusion matrix illustrates why the minority silence class is especially important: the model recognizes many speech segments correctly, but confusion between silence and speech remains substantial.</p>
+<div class="sp-table">
+<table>
+<thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead>
+<tbody>
+<tr><td>Silence</td><td>0.4922</td><td>0.6736</td><td>0.5688</td><td>9,288</td></tr>
+<tr><td>Speech</td><td>0.9142</td><td>0.8334</td><td>0.8719</td><td>38,750</td></tr>
+<tr><td><strong>Macro average</strong></td><td>0.7032</td><td>0.7535</td><td><strong>0.7203</strong></td><td>48,038</td></tr>
+</tbody>
+</table>
+</div>
+<p>The model correctly identified 6,256 of the 9,288 silence windows, but still made more mistakes with silence than with speech in terms of F1. This illustrates why macro-F1 is important when the two classes occur at different frequencies.</p>
 </section>
 
 <section class="sp-section">
@@ -295,7 +322,7 @@ Your browser does not support embedded video.
 <ul>
 <li><strong>Residual artifacts:</strong> physiological noise remained even after signal cleaning, making neural patterns harder to distinguish.</li>
 <li><strong>Data scale:</strong> approximately 100 GB of data in the project workflow required careful loading, preprocessing and memory management.</li>
-<li><strong>Generalization:</strong> the validation-to-holdout gap highlights a possible distribution shift and motivates robust preprocessing and evaluation across recordings.</li>
+<li><strong>Generalization:</strong> this split tests shuffled windows from the same dataset, so performance on separate recordings still needs independent evaluation.</li>
 </ul>
 <p>The project demonstrates a complete neural time-series classification workflow, from large-scale MEG preprocessing to attention-based temporal modeling and class-balanced evaluation. It also underscores the importance of evaluating neural decoding models beyond raw accuracy.</p>
 </section>

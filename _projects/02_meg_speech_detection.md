@@ -287,11 +287,10 @@ Your browser does not support embedded video.
 
 <section class="sp-section">
 <h2>Results &amp; analysis</h2>
-<p>For this experiment, we shuffled the dataset windows and used a 60/20/20 split for training, validation and testing. Each 200-sample window was assigned its majority label, with ties treated as silence. The scores below are from the saved focal-loss notebook, not from the competition leaderboard or an external holdout set.</p>
+<p>For this experiment, we shuffled the dataset windows and used a 60/20/20 split for training, validation and testing. Each 200-sample window was assigned its majority label, with ties treated as silence. The internal test score comes from the saved focal-loss notebook, while the held-out score is taken from the internship report. Neither is a competition leaderboard score.</p>
 <div class="sp-grid">
-<div class="sp-card"><span class="sp-stat">0.730</span><span class="sp-label">Peak validation macro-F1 (epoch 13)</span></div>
 <div class="sp-card"><span class="sp-stat">0.720</span><span class="sp-label">Internal test macro-F1</span></div>
-<div class="sp-card"><span class="sp-stat">80.25%</span><span class="sp-label">Internal test accuracy</span></div>
+<div class="sp-card"><span class="sp-stat">0.63</span><span class="sp-label">Held-out macro-F1 (internship report)</span></div>
 </div>
 <p>Among the saved checkpoints, the one selected for best validation accuracy (epoch 12, 84.17%) also had the highest recorded test macro-F1. Its confusion matrix and per-class scores are shown below, based on 48,038 test windows.</p>
 <figure class="sp-cm">
@@ -322,7 +321,7 @@ Your browser does not support embedded video.
 <ul>
 <li><strong>Residual artifacts:</strong> physiological noise remained even after signal cleaning, making neural patterns harder to distinguish.</li>
 <li><strong>Data scale:</strong> approximately 100 GB of data in the project workflow required careful loading, preprocessing and memory management.</li>
-<li><strong>Generalization:</strong> this split tests shuffled windows from the same dataset, so performance on separate recordings still needs independent evaluation.</li>
+<li><strong>Generalization:</strong> the lower held-out score reported in the internship documentation highlights the challenge of generalizing across recordings. The notebook's internal test split is not a substitute for independent holdout evaluation.</li>
 </ul>
 <p>The project demonstrates a complete neural time-series classification workflow, from large-scale MEG preprocessing to attention-based temporal modeling and class-balanced evaluation. It also underscores the importance of evaluating neural decoding models beyond raw accuracy.</p>
 </section>
